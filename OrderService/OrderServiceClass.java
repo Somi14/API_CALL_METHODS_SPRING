@@ -41,8 +41,10 @@ public class OrderServiceClass {
 
     }
 
-    public String fallbackPaymentService(Integer orderId)
+    public Order fallbackPaymentService(Order order, Throwable ex)
     {
-
+      order.setPaymentStatus("failed");
+      orderRepo.save(order);
+      throw new RuntimeException("Payment Service failed");
     }
 }

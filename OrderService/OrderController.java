@@ -13,7 +13,7 @@ public class OrderController {
 
 
     @PostMapping
-    public ResponseEnity<Order> createOrder(Order order)
+    public ResponseEnity<Order> placeOrder(Order order)
     {
         retun ResponseEntity.ok(orderServiceClass.createOrder(order));
     }
